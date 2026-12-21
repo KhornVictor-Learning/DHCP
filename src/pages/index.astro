@@ -1,11 +1,151 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import CartoonStage from '../components/CartoonStage.astro';
+import InspectorDeck from '../components/InspectorDeck.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="DHCP Follies — Animated Cartoon Theater">
+  <main class="theater-shell">
+    <!-- Vintage Cartoon Marquee Header -->
+    <header class="marquee">
+      <div class="marquee-brand">
+        <div class="marquee-kicker">★ Network I • Sound Cartoon Short ★</div>
+        <h1 class="marquee-title">DHCP <span>FOLLIES</span></h1>
+        <p class="marquee-sub">
+          How computers grab an IP address, subnet mask, gateway &amp; DNS — step by bouncy step!
+        </p>
+      </div>
+      <div class="marquee-badge-group">
+        <span class="stamp-pill">1930s Ink &amp; Cel Edition</span>
+        <span class="stamp-pill stamp-pill--ink">Source: Course PDF pp. 4–12</span>
+      </div>
+    </header>
+
+    <!-- Reel Selector + Scenario Sub-Toggles -->
+    <nav class="reel-bar" aria-label="DHCP Animation Chapters">
+      <div class="reel-tabs">
+        <button type="button" class="reel-btn is-active" data-reel="dora" aria-pressed="true">
+          <span class="reel-num">1</span>
+          DORA (Direct)
+        </button>
+        <button type="button" class="reel-btn" data-reel="relay" aria-pressed="false">
+          <span class="reel-num">2</span>
+          DHCP Relay (VLANs)
+        </button>
+        <button type="button" class="reel-btn" data-reel="failover" aria-pressed="false">
+          <span class="reel-num">3</span>
+          Failover Pair
+        </button>
+      </div>
+
+      <div class="scenario-controls">
+        <div class="scenario-group" id="vlan-scenario-group">
+          <span class="scenario-label">VLAN:</span>
+          <button type="button" class="mini-pill is-active" data-vlan="vlan10">VLAN 10 (Staff)</button>
+          <button type="button" class="mini-pill" data-vlan="vlan20">VLAN 20 (Guest)</button>
+        </div>
+
+        <div class="scenario-group" id="race-scenario-group">
+          <span class="scenario-label">Race:</span>
+          <button type="button" class="mini-pill is-active" data-race="both">Primary Wins</button>
+          <button type="button" class="mini-pill" data-race="secondary-wins">Secondary Faster</button>
+          <button type="button" class="mini-pill" data-race="primary-down">Primary Down</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Cartoon Theater Stage -->
+    <CartoonStage />
+
+    <!-- Projector Transport Bar -->
+    <section class="controls-panel" aria-label="Animation Controls">
+      <div class="transport-buttons">
+        <button type="button" class="toon-btn" id="btn-reset" title="Reset to Step 0 (R)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="3" height="14" rx="1"/><polygon points="20,5 9,12 20,19"/></svg>
+          Reset
+        </button>
+        <button type="button" class="toon-btn" id="btn-prev" title="Previous step (←)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="17,5 6,12 17,19"/></svg>
+          Prev
+        </button>
+        <button type="button" class="toon-btn toon-btn--play" id="btn-play" aria-pressed="false" title="Play or Pause (Space)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+          <span>Play</span>
+        </button>
+        <button type="button" class="toon-btn" id="btn-next" title="Next step (→)">
+          Next
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7,5 18,12 7,19"/></svg>
+        </button>
+      </div>
+
+      <div class="frame-timeline" id="frame-timeline" aria-label="Step Timeline"></div>
+
+      <div class="utility-controls">
+        <label for="speed-select" class="sr-only">Playback Speed</label>
+        <select id="speed-select" class="speed-select" aria-label="Playback Speed">
+          <option value="0.75">0.75× Slow</option>
+          <option value="1" selected>1× Normal</option>
+          <option value="1.5">1.5× Snappy</option>
+        </select>
+        <button type="button" class="toon-btn toon-btn--icon" id="btn-sfx" aria-pressed="false" title="Toggle vintage cartoon sound effects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+          <span>SFX Off</span>
+        </button>
+        <button type="button" class="toon-btn toon-btn--icon is-on" id="btn-grain" aria-pressed="true" title="Toggle vintage film grain overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+          <span>Film Grain</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Silent-Film Intertitle Narration Card -->
+    <section class="intertitle-card" aria-live="polite" aria-label="Current Step Explanation">
+      <div class="intertitle-inner">
+        <div class="intertitle-step-badge" id="intertitle-badge">
+          <span>INTRO</span>0
+        </div>
+        <div>
+          <h2 class="intertitle-title" id="intertitle-title">Fresh Outta the Box — No IP Yet!</h2>
+          <p class="intertitle-body" id="intertitle-body">
+            Loading cartoon theater…
+          </p>
+        </div>
+        <div class="intertitle-meta">
+          <span class="meta-chip" id="intertitle-chip">Ready to Roll</span>
+          <span class="meta-chip" id="intertitle-ref">PDF pp. 5–7</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabbed Inspector & Study Guide -->
+    <InspectorDeck />
+
+    <footer class="footer-ribbon">
+      Shortcuts:
+      <span class="kbd-hint">Space</span> Play/Pause
+      <span class="kbd-hint">←</span><span class="kbd-hint">→</span> Step
+      <span class="kbd-hint">R</span> Reset
+      <span class="kbd-hint">1</span><span class="kbd-hint">2</span><span class="kbd-hint">3</span> Switch Reel
+      &nbsp;•&nbsp; Based on <em>Course-Network I — Network Services.pdf</em>
+    </footer>
+  </main>
+
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+
+  <script>
+    import { initDhcpApp } from '../scripts/dhcpApp';
+    initDhcpApp();
+  </script>
 </Layout>

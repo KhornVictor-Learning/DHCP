@@ -1,0 +1,175 @@
+---
+import { CLI_SINGLE_HTML, CLI_REDUNDANT_HTML } from '../data/dhcpData';
+---
+
+<section class="inspector-deck" aria-label="DHCP Inspector & Study Guide">
+  <div class="deck-tabs" role="tablist" aria-label="Inspector Tabs">
+    <button type="button" class="deck-tab is-active" role="tab" aria-selected="true" aria-controls="panel-packet" data-tab="packet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,6 12,13 22,6"/></svg>Packet X-Ray
+    </button>
+    <button type="button" class="deck-tab" role="tab" aria-selected="false" aria-controls="panel-scope" data-tab="scope">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><line x1="9" y1="6.5" x2="15" y2="6.5"/><line x1="9" y1="17.5" x2="15" y2="17.5"/></svg>Scope &amp; Pool Ledger
+    </button>
+    <button type="button" class="deck-tab" role="tab" aria-selected="false" aria-controls="panel-cli" data-tab="cli">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>Cisco Switch CLI
+    </button>
+    <button type="button" class="deck-tab" role="tab" aria-selected="false" aria-controls="panel-notes" data-tab="notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>PDF Quick Notes
+    </button>
+  </div>
+
+  <div class="deck-panels">
+    <!-- TAB 1: PACKET X-RAY -->
+    <div id="panel-packet" class="deck-panel is-active" role="tabpanel">
+      <div class="packet-grid">
+        <div class="packet-field packet-field--highlight">
+          <div class="packet-field-label">Message Type</div>
+          <div class="packet-field-val" id="pkt-type">— Waiting to Start —</div>
+        </div>
+        <div class="packet-field">
+          <div class="packet-field-label">Delivery Mode</div>
+          <div class="packet-field-val" id="pkt-mode">No packet sent yet</div>
+        </div>
+        <div class="packet-field">
+          <div class="packet-field-label">Source IP → Destination IP</div>
+          <div class="packet-field-val" id="pkt-ips">0.0.0.0 → —</div>
+        </div>
+        <div class="packet-field">
+          <div class="packet-field-label">UDP Ports</div>
+          <div class="packet-field-val" id="pkt-ports">UDP 68 → 67</div>
+        </div>
+        <div class="packet-field packet-field--highlight">
+          <div class="packet-field-label">giaddr (Gateway IP Address)</div>
+          <div class="packet-field-val" id="pkt-giaddr">0.0.0.0 (Direct)</div>
+        </div>
+        <div class="packet-field">
+          <div class="packet-field-label">yiaddr (Assigned / Offered IP)</div>
+          <div class="packet-field-val" id="pkt-yiaddr">0.0.0.0</div>
+        </div>
+      </div>
+
+      <div class="options-ribbon" id="pkt-options">
+        <span class="options-label">DHCP Options:</span>
+      </div>
+    </div>
+
+    <!-- TAB 2: SCOPE & POOL LEDGER -->
+    <div id="panel-scope" class="deck-panel" role="tabpanel">
+      <div class="scope-layout">
+        <div class="scope-summary-card">
+          <h3 class="scope-heading" id="scope-heading">VLAN 10 — Staff Network</h3>
+          <dl class="scope-kv">
+            <dt>Subnet</dt><dd id="scope-subnet">192.168.10.0/24</dd>
+            <dt>Address Pool</dt><dd id="scope-range">.100 – .200 (101 IPs)</dd>
+            <dt>Exclusions</dt><dd id="scope-excl">.1 (GW), .2–.10 (Static)</dd>
+            <dt>Lease Time</dt><dd id="scope-lease">8 hours</dd>
+            <dt>Gateway (Opt)</dt><dd id="scope-gw">192.168.10.1</dd>
+            <dt>DNS Server (Opt)</dt><dd id="scope-dns">192.168.50.12</dd>
+          </dl>
+          <p id="scope-source-note" style="margin: 10px 0 0; font-size: 0.78rem; color: var(--ink-soft);">
+            Values directly from <strong>PDF p. 12</strong>. Watch <code>.105</code> highlight during Offer &amp; ACK!
+          </p>
+        </div>
+
+        <div>
+          <div class="pool-controls">
+            <div class="pool-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#f5d0cb"></span>Excluded</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#fffaf0"></span>Free</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#ffe38f"></span>Offered</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#9ce0b7"></span>Leased</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="toon-btn toon-btn--icon" id="btn-next-lease">
+                + Next Client IP
+              </button>
+              <button type="button" class="toon-btn toon-btn--icon" id="btn-reset-pool">
+                Reset Pool
+              </button>
+            </div>
+          </div>
+          <div class="pool-grid" id="pool-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: CISCO SWITCH CLI -->
+    <div id="panel-cli" class="deck-panel" role="tabpanel">
+      <div class="cli-grid">
+        <div class="cli-card">
+          <div class="cli-head">
+            <span class="cli-head-title">Single DHCP Server (Relay)</span>
+            <button type="button" class="copy-btn" data-copy="single">Copy</button>
+          </div>
+          <pre class="cli-pre" set:html={CLI_SINGLE_HTML} />
+        </div>
+
+        <div class="cli-card">
+          <div class="cli-head">
+            <span class="cli-head-title">Redundant Failover Pair</span>
+            <button type="button" class="copy-btn" data-copy="redundant">Copy</button>
+          </div>
+          <pre class="cli-pre" set:html={CLI_REDUNDANT_HTML} />
+        </div>
+      </div>
+
+      <div class="pdf-note">
+        <strong>Sharp-Eye Footnote from the PDF:</strong>
+        On <strong>PDF p. 11</strong>, VLAN 20 shows a tiny typo (<code>192.168.500.10</code> — octets max out at 255!), corrected above to <code>192.168.50.10</code>.
+        Also on <strong>PDF p. 21</strong>, the client DNS summary says <code>192.168.1.10</code>, whereas the scope &amp; integration diagram on <strong>pp. 12 &amp; 20</strong> use <code>192.168.50.12</code>.
+      </div>
+    </div>
+
+    <!-- TAB 4: PDF QUICK STUDY NOTES -->
+    <div id="panel-notes" class="deck-panel" role="tabpanel">
+      <div class="notes-grid">
+        <div class="note-card">
+          <h3>1. What is DHCP? (pp. 5–6)</h3>
+          <p>
+            <strong>Dynamic Host Configuration Protocol</strong> runs in client/server mode and automatically leases IPv4 settings so devices join without manual typing:
+          </p>
+          <ul>
+            <li>IP address (e.g. <code>192.168.10.105</code>)</li>
+            <li>Subnet mask (<code>255.255.255.0</code>)</li>
+            <li>Default gateway (<code>192.168.10.1</code>)</li>
+            <li>DNS server (<code>192.168.50.12</code>)</li>
+          </ul>
+        </div>
+
+        <div class="note-card">
+          <h3>2. DORA Process (p. 7)</h3>
+          <ul>
+            <li><strong>D — Discover:</strong> Client broadcasts to find a DHCP server.</li>
+            <li><strong>O — Offer:</strong> Server responds with an available IP.</li>
+            <li><strong>R — Request:</strong> Client requests that offered IP.</li>
+            <li><strong>A — Acknowledge:</strong> Server confirms &amp; assigns config + lease.</li>
+          </ul>
+        </div>
+
+        <div class="note-card">
+          <h3>3. Small vs Hierarchical (p. 8)</h3>
+          <table class="compare-table">
+            <thead>
+              <tr><th>Small Net</th><th>Hierarchical Net</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Single subnet</td><td>Multiple VLANs / subnets</td></tr>
+              <tr><td>Local router DHCP</td><td>Central dedicated server</td></tr>
+              <tr><td>Works directly</td><td>Needs <strong>DHCP Relay</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-card">
+          <h3>4. DHCP Relay &amp; Failover (pp. 9–11)</h3>
+          <ul>
+            <li>Runs at the <strong>Distribution Layer (SVI)</strong> via <code>ip helper-address</code>.</li>
+            <li>Intercepts broadcast → converts to <strong>unicast</strong> → stamps <strong><code>giaddr</code></strong>.</li>
+            <li>Server reads <code>giaddr</code> to pick the matching VLAN scope.</li>
+            <li><strong>Redundancy:</strong> Two helpers receive requests simultaneously; first reply wins; shared lease DB prevents duplicate IPs!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

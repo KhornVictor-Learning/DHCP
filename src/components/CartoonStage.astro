@@ -1,0 +1,452 @@
+---
+// Proscenium Theater Stage with original 1930s rubber-hose cartoon SVG cast
+const sprockets = Array.from({ length: 24 });
+---
+
+<section class="cinema-frame" aria-label="Animated DHCP Cartoon Stage">
+  <div class="sprocket-strip" aria-hidden="true">
+    {sprockets.map(() => <span class="sprocket-hole" />)}
+  </div>
+
+  <div class="stage-viewport">
+    <div class="stage-hud">
+      <div class="hud-ribbon" id="hud-reel-badge">
+        <span class="hud-dot hud-dot--broadcast" id="hud-dot"></span>
+        <span id="hud-delivery-text">Ready to Roll</span>
+      </div>
+      <div class="hud-ribbon" id="hud-pdf-ref">
+        <span>PDF pp. 5–7</span>
+      </div>
+    </div>
+
+    <svg
+      id="dhcp-stage-svg"
+      class="stage-svg"
+      viewBox="0 0 1000 430"
+      role="img"
+      aria-label="Cartoon animation showing DHCP client, optional relay switch, and DHCP server exchanging packets"
+    >
+      <defs>
+        <pattern id="halftone-dot" width="10" height="10" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.2" fill="#1a1612" fill-opacity="0.07" />
+        </pattern>
+        <pattern id="wall-stripe" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="16" height="16" fill="#d93829" />
+          <rect width="8" height="16" fill="#f2b929" />
+        </pattern>
+        <linearGradient id="floor-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e5d0a1" />
+          <stop offset="100%" stop-color="#d2b67b" />
+        </linearGradient>
+        <filter id="ink-shadow" x="-15%" y="-15%" width="140%" height="140%">
+          <feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#1a1612" flood-opacity="0.24" />
+        </filter>
+      </defs>
+
+      <!-- Vintage Stage Backdrop Sunburst Rays -->
+      <g opacity="0.22">
+        <polygon points="500,260 40,0 180,0" fill="#f2b929" />
+        <polygon points="500,260 320,0 440,0" fill="#f2b929" />
+        <polygon points="500,260 560,0 680,0" fill="#f2b929" />
+        <polygon points="500,260 820,0 960,0" fill="#f2b929" />
+        <polygon points="500,260 1000,110 1000,220" fill="#f2b929" />
+        <polygon points="500,260 0,110 0,220" fill="#f2b929" />
+      </g>
+
+      <!-- Subtle Halftone Texture -->
+      <rect x="0" y="0" width="1000" height="350" fill="url(#halftone-dot)" />
+
+      <!-- Classic Wooden Theater Stage Floor -->
+      <path d="M 0 342 Q 500 328 1000 342 L 1000 430 L 0 430 Z" fill="url(#floor-grad)" stroke="#1a1612" stroke-width="3.5" />
+      <!-- Floorboard Ink Lines -->
+      <line x1="120" y1="340" x2="70" y2="430" stroke="#1a1612" stroke-width="2" stroke-opacity="0.25" />
+      <line x1="310" y1="336" x2="290" y2="430" stroke="#1a1612" stroke-width="2" stroke-opacity="0.25" />
+      <line x1="500" y1="334" x2="500" y2="430" stroke="#1a1612" stroke-width="2" stroke-opacity="0.25" />
+      <line x1="690" y1="336" x2="710" y2="430" stroke="#1a1612" stroke-width="2" stroke-opacity="0.25" />
+      <line x1="880" y1="340" x2="930" y2="430" stroke="#1a1612" stroke-width="2" stroke-opacity="0.25" />
+
+      <!-- Zone Labels along Top of Stage -->
+      <g id="zone-banners" font-family="'Space Mono', monospace" font-weight="700" font-size="11.5" text-anchor="middle">
+        <!-- Small Network Banner (DORA) -->
+        <g id="zone-small">
+          <rect x="290" y="20" width="420" height="28" rx="14" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.5" />
+          <text x="500" y="38" fill="#1a1612">SINGLE LOCAL SUBNET • DIRECT DHCP (NO RELAY NEEDED)</text>
+        </g>
+
+        <!-- Hierarchical Zones (Relay & Failover) -->
+        <g id="zone-hier" style="display: none;">
+          <rect x="65" y="20" width="230" height="28" rx="14" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.5" />
+          <text id="zone-vlan-text" x="180" y="38" fill="#d93829">VLAN 10 • 192.168.10.0/24</text>
+
+          <rect x="380" y="20" width="240" height="28" rx="14" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.5" />
+          <text x="500" y="38" fill="#286e8c">DISTRIBUTION LAYER (SVI)</text>
+
+          <rect x="695" y="20" width="245" height="28" rx="14" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.5" />
+          <text x="818" y="38" fill="#2f8255">SERVER NET • 192.168.50.0/24</text>
+        </g>
+      </g>
+
+      <!-- Network Cables -->
+      <g id="cables-layer" fill="none" stroke-linecap="round">
+        <!-- Direct cable (DORA) -->
+        <path id="cable-direct" d="M 218 282 Q 500 316 774 282" stroke="#1a1612" stroke-width="6" />
+        <path id="cable-direct-in" d="M 218 282 Q 500 316 774 282" stroke="#f2b929" stroke-width="2" stroke-dasharray="10 10" />
+
+        <!-- Relay cables -->
+        <g id="cables-relay" style="display: none;">
+          <path d="M 245 268 L 430 268" stroke="#1a1612" stroke-width="6" />
+          <path d="M 245 268 L 430 268" stroke="#d93829" stroke-width="2" stroke-dasharray="9 9" />
+
+          <path id="cable-relay-to-s1" d="M 570 268 L 745 268" stroke="#1a1612" stroke-width="6" />
+          <path id="cable-relay-to-s1-in" d="M 570 268 L 745 268" stroke="#286e8c" stroke-width="2" stroke-dasharray="9 9" />
+        </g>
+
+        <!-- Failover dual cables -->
+        <g id="cables-failover" style="display: none;">
+          <path d="M 245 268 L 430 268" stroke="#1a1612" stroke-width="6" />
+          <path d="M 566 250 Q 655 215 748 168" stroke="#1a1612" stroke-width="5.5" />
+          <path d="M 566 250 Q 655 215 748 168" stroke="#286e8c" stroke-width="2" stroke-dasharray="8 8" />
+          <path d="M 566 286 Q 655 318 748 315" stroke="#1a1612" stroke-width="5.5" />
+          <path d="M 566 286 Q 655 318 748 315" stroke="#2f8255" stroke-width="2" stroke-dasharray="8 8" />
+        </g>
+      </g>
+
+      <!-- Shared Lease DB Pipe (Failover Mode) -->
+      <g id="db-sync-pipe" style="display: none;">
+        <path d="M 852 152 L 916 152 L 916 330 L 852 330" fill="none" stroke="#1a1612" stroke-width="5" stroke-linejoin="round" />
+        <path id="db-link-line" d="M 852 152 L 916 152 L 916 330 L 852 330" fill="none" stroke="#f2b929" stroke-width="3" class="db-link-dash" stroke-linejoin="round" />
+        <rect x="866" y="236" width="98" height="36" rx="10" fill="#f2b929" stroke="#1a1612" stroke-width="3" filter="url(#ink-shadow)" />
+        <text x="915" y="251" font-family="'Space Mono', monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1a1612">SHARED</text>
+        <text x="915" y="264" font-family="'Space Mono', monospace" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1a1612">LEASE DB</text>
+      </g>
+
+      <!-- Broadcast Barrier Wall (Relay & Failover Modes) -->
+      <g id="pos-vlan-wall" style="display: none;" transform="translate(340, 128)">
+        <g id="vlan-wall" class="wall-bump">
+          <rect x="-10" y="0" width="20" height="214" rx="6" fill="url(#wall-stripe)" stroke="#1a1612" stroke-width="3" filter="url(#ink-shadow)" />
+          <rect x="-44" y="-12" width="88" height="36" rx="8" fill="#d93829" stroke="#1a1612" stroke-width="3" />
+          <text x="0" y="4" font-family="'Luckiest Guy', sans-serif" font-size="11.5" text-anchor="middle" fill="#fbf4e2" letter-spacing="0.5">VLAN WALL</text>
+          <text x="0" y="17" font-family="'Space Mono', monospace" font-size="8.2" font-weight="700" text-anchor="middle" fill="#f2b929">NO BROADCAST</text>
+        </g>
+      </g>
+
+      <!-- ================================================================
+           CHARACTER 1: PIP / DOT (DHCP Client)
+           Original 1930s rubber-hose computer-mouse pal!
+           ================================================================ -->
+      <g id="pos-client" transform="translate(172, 260)">
+      <g id="char-client" class="toon-char is-idle" filter="url(#ink-shadow)">
+        <!-- Floor contact oval shadow -->
+        <ellipse cx="0" cy="84" rx="54" ry="10" fill="#1a1612" fill-opacity="0.18" />
+
+        <!-- Confetti Burst (on ACK) -->
+        <g id="client-confetti" class="confetti-burst">
+          <path class="confetti-star" d="M -42 -78 l 4 9 l 10 1 l -7 7 l 2 10 l -9 -5 l -9 5 l 2 -10 l -7 -7 l 10 -1 z" fill="#f2b929" stroke="#1a1612" stroke-width="2" />
+          <path class="confetti-star" d="M 38 -82 l 4 8 l 9 1 l -7 6 l 2 9 l -8 -4 l -8 4 l 2 -9 l -7 -6 l 9 -1 z" fill="#d93829" stroke="#1a1612" stroke-width="2" />
+          <path class="confetti-star" d="M 0 -106 l 4 9 l 9 1 l -7 6 l 2 9 l -8 -4 l -8 4 l 2 -9 l -7 -6 l 9 -1 z" fill="#2f8255" stroke="#1a1612" stroke-width="2" />
+          <path class="confetti-star" d="M 58 -36 l 3 7 l 8 1 l -6 5 l 2 8 l -7 -4 l -7 4 l 2 -8 l -6 -5 l 8 -1 z" fill="#286e8c" stroke="#1a1612" stroke-width="2" />
+        </g>
+
+        <!-- Megaphone Sound Waves (Broadcast steps) -->
+        <g id="megaphone-waves" transform="translate(76, -24)">
+          <path class="wave-ring wave-ring--1" d="M 0 -22 Q 22 0 0 22" fill="none" stroke="#d93829" stroke-width="4.5" stroke-linecap="round" />
+          <path class="wave-ring wave-ring--2" d="M 10 -34 Q 42 0 10 34" fill="none" stroke="#f2b929" stroke-width="4.5" stroke-linecap="round" />
+          <path class="wave-ring wave-ring--3" d="M 22 -46 Q 64 0 22 46" fill="none" stroke="#d93829" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6" />
+        </g>
+
+        <!-- Rubber-hose legs & classic big yellow shoes -->
+        <path d="M -18 42 Q -22 62 -20 72" fill="none" stroke="#1a1612" stroke-width="9" stroke-linecap="round" />
+        <path d="M 18 42 Q 22 62 20 72" fill="none" stroke="#1a1612" stroke-width="9" stroke-linecap="round" />
+        <!-- Left Shoe -->
+        <path d="M -42 74 Q -42 62 -22 64 Q -8 64 -8 76 Q -8 82 -26 82 Q -42 82 -42 74 Z" fill="#f2b929" stroke="#1a1612" stroke-width="3" />
+        <!-- Right Shoe -->
+        <path d="M 8 76 Q 8 64 22 64 Q 42 62 42 74 Q 42 82 26 82 Q 8 82 8 76 Z" fill="#f2b929" stroke="#1a1612" stroke-width="3" />
+
+        <!-- Round Ink Ears -->
+        <circle cx="-30" cy="-64" r="18" fill="#1a1612" />
+        <circle cx="30" cy="-64" r="18" fill="#1a1612" />
+        <!-- Cute Bow (only visible when VLAN 20 Dot is active) -->
+        <g id="dot-bow" style="display: none;" transform="translate(0, -76)">
+          <path d="M 0 0 L -18 -10 Q -24 0 -18 10 Z" fill="#286e8c" stroke="#1a1612" stroke-width="2.5" />
+          <path d="M 0 0 L 18 -10 Q 24 0 18 10 Z" fill="#286e8c" stroke="#1a1612" stroke-width="2.5" />
+          <circle cx="0" cy="0" r="6" fill="#f2b929" stroke="#1a1612" stroke-width="2.5" />
+        </g>
+
+        <!-- Rubber-hose Left Arm + White Glove -->
+        <path d="M -38 2 Q -68 -8 -62 24" fill="none" stroke="#1a1612" stroke-width="8" stroke-linecap="round" />
+        <g transform="translate(-62, 26)">
+          <circle cx="0" cy="0" r="11" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.8" />
+          <circle cx="9" cy="-4" r="5" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.3" />
+          <line x1="-4" y1="-2" x2="-4" y2="5" stroke="#1a1612" stroke-width="1.8" />
+          <line x1="1" y1="-2" x2="1" y2="5" stroke="#1a1612" stroke-width="1.8" />
+        </g>
+
+        <!-- Rubber-hose Right Arm + White Glove + Brass Megaphone -->
+        <path d="M 38 2 Q 56 -12 58 -24" fill="none" stroke="#1a1612" stroke-width="8" stroke-linecap="round" />
+        <g id="client-megaphone" transform="translate(60, -24)">
+          <polygon points="0,-5 22,-18 22,18 0,5" fill="#f2b929" stroke="#1a1612" stroke-width="2.8" stroke-linejoin="round" />
+          <rect x="-4" y="-6" width="7" height="12" rx="2" fill="#d93829" stroke="#1a1612" stroke-width="2.2" />
+          <ellipse cx="22" cy="0" rx="4" ry="18" fill="#1a1612" />
+        </g>
+        <g transform="translate(56, -18)">
+          <circle cx="0" cy="0" r="9.5" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.5" />
+        </g>
+
+        <!-- Body / Shorts (classic 2 white buttons!) -->
+        <path d="M -34 10 L 34 10 Q 38 42 26 48 L -26 48 Q -38 42 -34 10 Z" id="client-shorts" fill="#d93829" stroke="#1a1612" stroke-width="3.2" />
+        <ellipse cx="-11" cy="27" rx="5" ry="7.5" fill="#fbf4e2" stroke="#1a1612" stroke-width="2" />
+        <ellipse cx="11" cy="27" rx="5" ry="7.5" fill="#fbf4e2" stroke="#1a1612" stroke-width="2" />
+
+        <!-- Chest Monitor Screen -->
+        <rect x="-42" y="-12" width="84" height="26" rx="8" fill="#2b241e" stroke="#1a1612" stroke-width="3" />
+        <rect x="-36" y="-8" width="72" height="18" rx="4" id="client-screen" fill="#465955" />
+        <text x="0" y="5" id="client-screen-ip" font-family="'Space Mono', monospace" font-size="8.4" font-weight="700" text-anchor="middle" fill="#fbf4e2">NO IP YET</text>
+
+        <!-- Classic Ink Head with Cream Face Mask -->
+        <circle cx="0" cy="-38" r="34" fill="#1a1612" />
+        <path d="M -24 -42 Q -24 -62 -6 -58 Q 0 -54 0 -50 Q 0 -54 6 -58 Q 24 -62 24 -42 Q 30 -32 24 -22 Q 16 -10 0 -10 Q -16 -10 -24 -22 Q -30 -32 -24 -42 Z" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.5" />
+
+        <!-- Classic Pie-Cut Eyes! -->
+        <g>
+          <ellipse cx="-9" cy="-42" rx="6.5" ry="10.5" fill="#ffffff" stroke="#1a1612" stroke-width="2.2" />
+          <path d="M -7 -45 A 3.5 5 0 1 1 -10 -36 L -7 -40 Z" fill="#1a1612" />
+          <ellipse cx="9" cy="-42" rx="6.5" ry="10.5" fill="#ffffff" stroke="#1a1612" stroke-width="2.2" />
+          <path d="M 11 -45 A 3.5 5 0 1 1 8 -36 L 11 -40 Z" fill="#1a1612" />
+        </g>
+
+        <!-- Cute Button Nose & Big Classic Smile -->
+        <ellipse cx="0" cy="-29" rx="6" ry="4" fill="#1a1612" />
+        <path d="M -14 -21 Q 0 -10 14 -21" fill="none" stroke="#1a1612" stroke-width="2.8" stroke-linecap="round" />
+        <path d="M -16 -23 Q -12 -22 -12 -18" fill="none" stroke="#1a1612" stroke-width="2" />
+        <path d="M 16 -23 Q 12 -22 12 -18" fill="none" stroke="#1a1612" stroke-width="2" />
+
+        <!-- Nameplate -->
+        <rect x="-70" y="92" width="140" height="40" rx="10" fill="#fbf4e2" stroke="#1a1612" stroke-width="3" />
+        <text id="client-label-name" x="0" y="109" font-family="'Luckiest Guy', sans-serif" font-size="13.5" text-anchor="middle" fill="#1a1612" letter-spacing="0.5">PIP THE CLIENT</text>
+        <text id="client-label-status" x="0" y="125" font-family="'Space Mono', monospace" font-size="9.2" font-weight="700" text-anchor="middle" fill="#d93829">IP: 0.0.0.0 (None)</text>
+      </g>
+      </g>
+
+      <!-- ================================================================
+           CHARACTER 2: SWITCHY (Distribution Switch / DHCP Relay Bellhop)
+           Visible in Reel 2 (Relay) & Reel 3 (Failover)
+           ================================================================ -->
+      <g id="pos-switch" style="display: none;" transform="translate(500, 260)">
+      <g id="char-switch" class="toon-char is-idle" filter="url(#ink-shadow)">
+        <ellipse cx="0" cy="84" rx="58" ry="10" fill="#1a1612" fill-opacity="0.18" />
+
+        <!-- Rubber-hose legs & shoes -->
+        <path d="M -18 42 Q -22 62 -20 72" fill="none" stroke="#1a1612" stroke-width="9" stroke-linecap="round" />
+        <path d="M 18 42 Q 22 62 20 72" fill="none" stroke="#1a1612" stroke-width="9" stroke-linecap="round" />
+        <path d="M -42 74 Q -42 62 -22 64 Q -8 64 -8 76 Q -8 82 -26 82 Q -42 82 -42 74 Z" fill="#1a1612" stroke="#1a1612" stroke-width="2" />
+        <path d="M 8 76 Q 8 64 22 64 Q 42 62 42 74 Q 42 82 26 82 Q 8 82 8 76 Z" fill="#1a1612" stroke="#1a1612" stroke-width="2" />
+
+        <!-- Left Arm (Catcher glove) -->
+        <path d="M -52 0 Q -76 -16 -74 10" fill="none" stroke="#1a1612" stroke-width="8" stroke-linecap="round" />
+        <circle cx="-74" cy="14" r="11" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.8" />
+
+        <!-- Right Arm holding Rubber Stamp! -->
+        <path d="M 52 0 Q 76 -22 72 -44" fill="none" stroke="#1a1612" stroke-width="8" stroke-linecap="round" />
+        <g transform="translate(72, -52) rotate(15)">
+          <rect x="-15" y="-22" width="30" height="10" rx="3" fill="#d93829" stroke="#1a1612" stroke-width="2.5" />
+          <rect x="-5" y="-12" width="10" height="18" rx="3" fill="#f2b929" stroke="#1a1612" stroke-width="2.5" />
+          <circle cx="0" cy="-2" r="9" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.5" />
+        </g>
+
+        <!-- Bellhop Pillbox Cap -->
+        <g transform="translate(0, -54)">
+          <ellipse cx="0" cy="4" rx="28" ry="8" fill="#d93829" stroke="#1a1612" stroke-width="2.8" />
+          <path d="M -26 4 L -22 -14 Q 0 -22 22 -14 L 26 4 Z" fill="#d93829" stroke="#1a1612" stroke-width="2.8" />
+          <line x1="-22" y1="-2" x2="22" y2="-2" stroke="#f2b929" stroke-width="3.5" />
+          <circle cx="0" cy="-16" r="4.5" fill="#f2b929" stroke="#1a1612" stroke-width="2" />
+        </g>
+
+        <!-- Teal Distribution Switch Box Body -->
+        <rect x="-54" y="-50" width="108" height="92" rx="18" fill="#286e8c" stroke="#1a1612" stroke-width="3.8" />
+        <!-- Inner Cream Face Panel -->
+        <rect x="-42" y="-39" width="84" height="44" rx="12" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.8" />
+
+        <!-- Pie-Cut Eyes & Jaunty Mustache -->
+        <ellipse cx="-14" cy="-21" rx="6" ry="9.5" fill="#ffffff" stroke="#1a1612" stroke-width="2" />
+        <path d="M -12 -24 A 3.2 4.5 0 1 1 -15 -16 L -12 -20 Z" fill="#1a1612" />
+        <ellipse cx="14" cy="-21" rx="6" ry="9.5" fill="#ffffff" stroke="#1a1612" stroke-width="2" />
+        <path d="M 16 -24 A 3.2 4.5 0 1 1 13 -16 L 16 -20 Z" fill="#1a1612" />
+        <path d="M -16 -6 Q -8 -14 0 -8 Q 8 -14 16 -6 Q 10 -2 0 -5 Q -10 -2 -16 -6 Z" fill="#1a1612" />
+
+        <!-- Spinning 4-way Switch Rotor Emblem -->
+        <g transform="translate(0, 22)">
+          <g id="switch-rotor" class="switch-rotor">
+            <circle cx="0" cy="0" r="16" fill="#194b61" stroke="#1a1612" stroke-width="2.5" />
+            <path d="M 0 -12 L 5 -6 L 2 -6 L 2 -2 L 6 -2 L 6 -5 L 12 0 L 6 5 L 6 2 L 2 2 L 2 6 L 5 6 L 0 12 L -5 6 L -2 6 L -2 2 L -6 2 L -6 5 L -12 0 L -6 -5 L -6 -2 L -2 -2 L -2 -6 L -5 -6 Z" fill="#fbf4e2" />
+          </g>
+        </g>
+
+        <!-- Stamped GIADDR Badge (pops in cleanly beneath nameplate when relayed!) -->
+        <g id="giaddr-badge" style="display: none;" transform="translate(0, 148)">
+          <g id="giaddr-anim" class="giaddr-stamp-badge">
+            <rect x="-78" y="-12" width="156" height="24" rx="6" fill="#f2b929" stroke="#1a1612" stroke-width="2.6" />
+            <text id="giaddr-badge-text" x="0" y="3.5" font-family="'Space Mono', monospace" font-size="9.2" font-weight="700" text-anchor="middle" fill="#1a1612">giaddr=192.168.10.1</text>
+          </g>
+        </g>
+
+        <!-- Nameplate -->
+        <rect x="-78" y="92" width="156" height="40" rx="10" fill="#fbf4e2" stroke="#1a1612" stroke-width="3" />
+        <text x="0" y="109" font-family="'Luckiest Guy', sans-serif" font-size="13.5" text-anchor="middle" fill="#1a1612" letter-spacing="0.5">SWITCHY (RELAY)</text>
+        <text id="switch-label-status" x="0" y="125" font-family="'Space Mono', monospace" font-size="9" font-weight="700" text-anchor="middle" fill="#286e8c">SVI: 192.168.10.1</text>
+      </g>
+      </g>
+
+      <!-- ================================================================
+           CHARACTER 3: BARON SERVER (Primary DHCP Server 192.168.50.10)
+           Shifts upward in Failover mode to sit alongside Barnaby!
+           ================================================================ -->
+      <g id="pos-server1" transform="translate(822, 248)">
+      <g id="char-server1" class="toon-char is-idle" filter="url(#ink-shadow)">
+        <ellipse cx="0" cy="96" rx="58" ry="10" fill="#1a1612" fill-opacity="0.18" />
+
+        <!-- Legs & Shoes -->
+        <path d="M -20 58 Q -22 76 -20 84" fill="none" stroke="#1a1612" stroke-width="9" stroke-linecap="round" />
+        <path d="M 20 58 Q 22 76 20 84" fill="none" stroke="#1a1612" stroke-width="9" stroke-linecap="round" />
+        <path d="M -42 86 Q -42 75 -22 76 Q -8 76 -8 88 Q -8 94 -26 94 Q -42 94 -42 86 Z" fill="#1a1612" />
+        <path d="M 8 88 Q 8 76 22 76 Q 42 75 42 86 Q 42 94 26 94 Q 8 94 8 88 Z" fill="#1a1612" />
+
+        <!-- Spinning Reel-to-Reel Tape Ears -->
+        <g transform="translate(-54, -44)">
+          <circle cx="0" cy="0" r="18" fill="#1a1612" />
+          <g id="s1-reel-l" class="reel-spin">
+            <circle cx="0" cy="0" r="13" fill="#f2b929" stroke="#1a1612" stroke-width="2" />
+            <circle cx="0" cy="-7" r="3" fill="#1a1612" />
+            <circle cx="6" cy="4" r="3" fill="#1a1612" />
+            <circle cx="-6" cy="4" r="3" fill="#1a1612" />
+          </g>
+        </g>
+        <g transform="translate(54, -44)">
+          <circle cx="0" cy="0" r="18" fill="#1a1612" />
+          <g id="s1-reel-r" class="reel-spin">
+            <circle cx="0" cy="0" r="13" fill="#f2b929" stroke="#1a1612" stroke-width="2" />
+            <circle cx="0" cy="-7" r="3" fill="#1a1612" />
+            <circle cx="6" cy="4" r="3" fill="#1a1612" />
+            <circle cx="-6" cy="4" r="3" fill="#1a1612" />
+          </g>
+        </g>
+
+        <!-- Left Arm holding Approved Stamp -->
+        <path d="M -46 6 Q -70 -6 -66 -28" fill="none" stroke="#1a1612" stroke-width="8" stroke-linecap="round" />
+        <g transform="translate(-66, -32) rotate(-18)">
+          <rect x="-14" y="-12" width="28" height="9" rx="3" fill="#2f8255" stroke="#1a1612" stroke-width="2.3" />
+          <circle cx="0" cy="2" r="9.5" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.5" />
+        </g>
+
+        <!-- Right Arm -->
+        <path d="M 46 6 Q 70 10 64 32" fill="none" stroke="#1a1612" stroke-width="8" stroke-linecap="round" />
+        <circle cx="64" cy="34" r="10" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.6" />
+
+        <!-- Dashing Vintage Top Hat -->
+        <g transform="translate(0, -68)">
+          <rect x="-22" y="-32" width="44" height="32" rx="4" fill="#1a1612" />
+          <rect x="-22" y="-10" width="44" height="7" fill="#d93829" />
+          <ellipse cx="0" cy="0" rx="36" ry="7" fill="#1a1612" />
+        </g>
+
+        <!-- Tall Mainframe Cabinet Body -->
+        <rect x="-48" y="-66" width="96" height="128" rx="18" fill="#3a3027" stroke="#1a1612" stroke-width="3.8" />
+        <!-- Cream Face Panel -->
+        <rect x="-36" y="-54" width="72" height="44" rx="11" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.8" />
+        <!-- Pie-Cut Eyes -->
+        <ellipse cx="-12" cy="-35" rx="6" ry="9.5" fill="#ffffff" stroke="#1a1612" stroke-width="2" />
+        <path d="M -14 -38 A 3.2 4.5 0 1 0 -11 -30 L -14 -34 Z" fill="#1a1612" />
+        <ellipse cx="12" cy="-35" rx="6" ry="9.5" fill="#ffffff" stroke="#1a1612" stroke-width="2" />
+        <path d="M 10 -38 A 3.2 4.5 0 1 0 13 -30 L 10 -34 Z" fill="#1a1612" />
+        <path d="M -14 -20 Q 0 -11 14 -20" fill="none" stroke="#1a1612" stroke-width="2.8" stroke-linecap="round" />
+
+        <!-- Blinking Status Lights -->
+        <circle cx="-22" cy="4" r="5" fill="#2f8255" stroke="#1a1612" stroke-width="2" />
+        <circle cx="-6" cy="4" r="5" fill="#f2b929" stroke="#1a1612" stroke-width="2" />
+        <circle cx="10" cy="4" r="5" fill="#d93829" stroke="#1a1612" stroke-width="2" />
+        <rect x="20" y="0" width="14" height="8" rx="3" fill="#fbf4e2" stroke="#1a1612" stroke-width="1.8" />
+
+        <!-- Scope Filing Drawer Belly -->
+        <rect x="-40" y="18" width="80" height="32" rx="7" fill="#fbf4e2" stroke="#1a1612" stroke-width="2.6" />
+        <rect x="-14" y="23" width="28" height="5" rx="2" fill="#f2b929" stroke="#1a1612" stroke-width="1.6" />
+        <text x="0" y="42" font-family="'Space Mono', monospace" font-size="7.6" font-weight="700" text-anchor="middle" fill="#1a1612">POOL .100–.200</text>
+
+        <!-- Nameplate -->
+        <rect x="-78" y="102" width="156" height="40" rx="10" fill="#fbf4e2" stroke="#1a1612" stroke-width="3" />
+        <text id="s1-label-name" x="0" y="119" font-family="'Luckiest Guy', sans-serif" font-size="13.5" text-anchor="middle" fill="#1a1612" letter-spacing="0.5">BARON SERVER</text>
+        <text id="s1-label-status" x="0" y="135" font-family="'Space Mono', monospace" font-size="9" font-weight="700" text-anchor="middle" fill="#2f8255">192.168.50.10</text>
+      </g>
+      </g>
+
+      <!-- ================================================================
+           CHARACTER 4: BARNABY BACKUP (Secondary DHCP Server 192.168.50.11)
+           Shown in Reel 3 (Failover Pair / Redundancy)
+           ================================================================ -->
+      <g id="pos-server2" style="display: none;" transform="translate(804, 340) scale(0.68)">
+      <g id="char-server2" class="toon-char is-idle" filter="url(#ink-shadow)">
+        <ellipse cx="0" cy="64" rx="54" ry="9" fill="#1a1612" fill-opacity="0.18" />
+
+        <!-- Bowler Hat -->
+        <g transform="translate(0, -64)">
+          <path d="M -24 0 Q -24 -26 0 -26 Q 24 -26 24 0 Z" fill="#2f8255" stroke="#1a1612" stroke-width="3" />
+          <ellipse cx="0" cy="0" rx="34" ry="7" fill="#1a1612" />
+        </g>
+
+        <!-- Reel Ears -->
+        <circle cx="-54" cy="-34" r="14" fill="#1a1612" />
+        <circle cx="-54" cy="-34" r="8" fill="#8fe3b2" class="reel-spin" />
+        <circle cx="54" cy="-34" r="14" fill="#1a1612" />
+        <circle cx="54" cy="-34" r="8" fill="#8fe3b2" class="reel-spin" />
+
+        <!-- Body -->
+        <rect x="-46" y="-58" width="92" height="106" rx="18" fill="#2f8255" stroke="#1a1612" stroke-width="4" />
+        <rect x="-35" y="-45" width="70" height="42" rx="10" fill="#fbf4e2" stroke="#1a1612" stroke-width="3" />
+        <ellipse cx="-12" cy="-27" rx="5.5" ry="9" fill="#ffffff" stroke="#1a1612" stroke-width="2" />
+        <path d="M -14 -30 A 3 4 0 1 0 -11 -22 L -14 -26 Z" fill="#1a1612" />
+        <ellipse cx="12" cy="-27" rx="5.5" ry="9" fill="#ffffff" stroke="#1a1612" stroke-width="2" />
+        <path d="M 10 -30 A 3 4 0 1 0 13 -22 L 10 -26 Z" fill="#1a1612" />
+        <path d="M -13 -12 Q 0 -4 13 -12" fill="none" stroke="#1a1612" stroke-width="2.8" stroke-linecap="round" />
+        <!-- Bow tie -->
+        <path d="M 0 12 L -14 5 L -14 19 Z M 0 12 L 14 5 L 14 19 Z" fill="#f2b929" stroke="#1a1612" stroke-width="2.2" />
+        <circle cx="0" cy="12" r="4" fill="#d93829" stroke="#1a1612" stroke-width="2" />
+        <text x="0" y="38" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle" fill="#fbf4e2">.50.11</text>
+
+        <!-- Nameplate -->
+        <rect x="-86" y="60" width="172" height="46" rx="12" fill="#fbf4e2" stroke="#1a1612" stroke-width="3.6" />
+        <text x="0" y="79" font-family="'Luckiest Guy', sans-serif" font-size="15.5" text-anchor="middle" fill="#1a1612">BARNABY BACKUP</text>
+        <text id="s2-label-status" x="0" y="97" font-family="'Space Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2f8255">Secondary .50.11</text>
+      </g>
+      </g>
+
+      <!-- Comic Starburst Callout Layer -->
+      <g id="callout-layer" transform="translate(172, 118)">
+        <g id="callout-anim" class="callout-pop">
+          <polygon
+            id="callout-star"
+            points="0,-36 16,-22 40,-34 42,-18 70,-22 60,-4 82,6 60,16 68,32 40,26 28,40 10,26 0,40 -10,26 -28,40 -40,26 -68,32 -60,16 -82,6 -60,-4 -70,-22 -42,-18 -40,-34 -16,-22"
+            fill="#f2b929"
+            stroke="#1a1612"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+          <text
+            id="callout-text"
+            x="0"
+            y="6"
+            font-family="'Luckiest Guy', sans-serif"
+            font-size="12.5"
+            text-anchor="middle"
+            fill="#1a1612"
+            letter-spacing="0.4"
+          >WHO AM I?</text>
+        </g>
+      </g>
+
+      <!-- Dynamic Flying Packet Envelope Layer -->
+      <g id="packet-layer"></g>
+    </svg>
+  </div>
+
+  <div class="sprocket-strip sprocket-strip--bottom" aria-hidden="true">
+    {sprockets.map(() => <span class="sprocket-hole" />)}
+  </div>
+</section>
